@@ -15,10 +15,6 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Not allowed' });
 
   const b = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
-  if (!process.env.ADMIN_PASSWORD) return res.status(500).json({ error: 'ADMIN_PASSWORD is not set in Vercel yet' });
-  if (b.pw !== process.env.ADMIN_PASSWORD) {
-    await new Promise(r => setTimeout(r, 1500));
-    return res.status(401).json({ error: 'Wrong password' });
   }
 
   let L = await read();
