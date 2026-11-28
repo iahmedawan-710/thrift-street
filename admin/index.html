@@ -77,6 +77,6 @@ try{P=await call({action:"add",n:$("#n").value.trim(),b:$("#b").value.trim(),p:$
 $("#f").reset();PIC=null;$("#pv").hidden=true;$("#pt").hidden=false;$("#f").hidden=true;draw();toast("Posted. It is now on your website.");scrollTo({top:0,behavior:"smooth"})}
 catch(x){$("#fe").textContent=x.message}
 b.disabled=false;b.textContent="Post this pair"};
-if(PW)enter(PW);
+enter("open");
 </script>
 </body></html>
